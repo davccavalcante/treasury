@@ -1,0 +1,192 @@
+{
+  "name": "@takk/treasury",
+  "version": "1.0.0",
+  "description": "Cost governance for Massive Intelligence (IM) agent orchestration: hard per-request, per-task, and per-day USD budgets with depletion events, pre-flight cost forecasting, prefix-cache break-even planning across sixteen provider profiles, and cheapest-first cascade routing. Zero dependencies, node-free core, deterministic, TypeScript-first.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "David C Cavalcante",
+    "email": "davcavalcante@proton.me",
+    "url": "https://linkedin.com/in/hellodav"
+  },
+  "homepage": "https://treasury.takk.ag",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davccavalcante/treasury.git"
+  },
+  "bugs": {
+    "url": "https://github.com/davccavalcante/treasury/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "keywords": [
+    "cost-control",
+    "budget",
+    "token-forecast",
+    "prefix-cache",
+    "llm-cost",
+    "cost-governance",
+    "finops",
+    "cascade-routing",
+    "multi-agent",
+    "cost-forecasting",
+    "ai-agents",
+    "agentic",
+    "mcp",
+    "typescript",
+    "nodejs",
+    "openai",
+    "anthropic",
+    "gemini",
+    "edge",
+    "deterministic"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.34.1",
+  "sideEffects": false,
+  "bin": {
+    "treasury": "dist/cli/index.js"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": {
+        "import": "./dist/index.d.ts",
+        "require": "./dist/index.d.cts"
+      },
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./pricing": {
+      "types": {
+        "import": "./dist/pricing/index.d.ts",
+        "require": "./dist/pricing/index.d.cts"
+      },
+      "import": "./dist/pricing/index.js",
+      "require": "./dist/pricing/index.cjs"
+    },
+    "./budget": {
+      "types": {
+        "import": "./dist/budget/index.d.ts",
+        "require": "./dist/budget/index.d.cts"
+      },
+      "import": "./dist/budget/index.js",
+      "require": "./dist/budget/index.cjs"
+    },
+    "./forecast": {
+      "types": {
+        "import": "./dist/forecast/index.d.ts",
+        "require": "./dist/forecast/index.d.cts"
+      },
+      "import": "./dist/forecast/index.js",
+      "require": "./dist/forecast/index.cjs"
+    },
+    "./prefixcache": {
+      "types": {
+        "import": "./dist/prefixcache/index.d.ts",
+        "require": "./dist/prefixcache/index.d.cts"
+      },
+      "import": "./dist/prefixcache/index.js",
+      "require": "./dist/prefixcache/index.cjs"
+    },
+    "./cascade": {
+      "types": {
+        "import": "./dist/cascade/index.d.ts",
+        "require": "./dist/cascade/index.d.cts"
+      },
+      "import": "./dist/cascade/index.js",
+      "require": "./dist/cascade/index.cjs"
+    },
+    "./treasury": {
+      "types": {
+        "import": "./dist/treasury/index.d.ts",
+        "require": "./dist/treasury/index.d.cts"
+      },
+      "import": "./dist/treasury/index.js",
+      "require": "./dist/treasury/index.cjs"
+    },
+    "./mcp": {
+      "types": {
+        "import": "./dist/mcp/index.d.ts",
+        "require": "./dist/mcp/index.d.cts"
+      },
+      "import": "./dist/mcp/index.js",
+      "require": "./dist/mcp/index.cjs"
+    },
+    "./edge": {
+      "types": {
+        "import": "./dist/edge/index.d.ts",
+        "require": "./dist/edge/index.d.cts"
+      },
+      "import": "./dist/edge/index.js",
+      "require": "./dist/edge/index.cjs"
+    },
+    "./node": {
+      "types": {
+        "import": "./dist/node/index.d.ts",
+        "require": "./dist/node/index.d.cts"
+      },
+      "import": "./dist/node/index.js",
+      "require": "./dist/node/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "CHANGELOG.md",
+    "SPEC.md",
+    "SECURITY.md",
+    "PRIVACY.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "smoke:dist": "node scripts/smoke-dist.mjs",
+    "publint": "publint",
+    "attw": "attw --pack --profile node16",
+    "size": "size-limit",
+    "verify": "biome check . && tsc --noEmit && vitest run && tsup && node scripts/smoke-dist.mjs && publint",
+    "prepublishOnly": "pnpm run build"
+  },
+  "peerDependencies": {
+    "@takk/caduceus": ">=1.0.0",
+    "@takk/coryphaeus": ">=1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@takk/caduceus": {
+      "optional": true
+    },
+    "@takk/coryphaeus": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.2",
+    "@biomejs/biome": "^2.3.4",
+    "@size-limit/file": "^11.2.0",
+    "@types/node": "^25.0.0",
+    "@vitest/coverage-v8": "^3.2.4",
+    "publint": "^0.3.14",
+    "size-limit": "^11.2.0",
+    "tsup": "^8.5.0",
+    "tsx": "^4.20.6",
+    "typescript": "^6.0.0",
+    "vitest": "^3.2.4"
+  }
+}

@@ -1,0 +1,43 @@
+@takk/treasury
+Copyright 2026 David C Cavalcante
+
+This product includes software developed by David C Cavalcante
+(https://takk.ag, davcavalcante@proton.me).
+
+Treasury is a universal, zero-dependency library for deterministic cost
+governance of Massive Intelligence (IM) agent orchestration. It forecasts
+model cost, enforces per-request, per-task, and per-day USD budgets, plans
+prefix-cache reuse across provider price profiles, and routes a cheapest-first
+cascade over a ladder of models, entirely from the inputs you pass, with no
+network access, no telemetry, and no outbound calls of its own, for Massive
+Intelligence (IM) systems and non-human entities that govern model spend
+locally on their own infrastructure.
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not
+use the software in this repository except in compliance with the License.
+A copy of the License is in the LICENSE file at the root of this repository,
+and is also available at:
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+────────────────────────────────────────────────────────────────────────────
+THIRD-PARTY COMPONENTS
+────────────────────────────────────────────────────────────────────────────
+
+Treasury has ZERO required runtime dependencies. It bundles no third-party
+code. Its core is node-free; it makes no outbound network calls of its own
+and reads no files. The only file-system surface is the optional
+@takk/treasury/node entry point, which uses the Node standard library
+(node:fs) for the JSON loaders that read and write plain plan, forecast, and
+price-table files on disk.
+
+Development-only tooling (NOT shipped in the published package):
+
+  - tsup            MIT
+  - tsx             MIT
+  - vitest          MIT
+  - typescript      Apache-2.0
+  - @biomejs/biome  MIT OR Apache-2.0
+  - publint         MIT
+  - @arethetypeswrong/cli  MIT
+  - size-limit      MIT

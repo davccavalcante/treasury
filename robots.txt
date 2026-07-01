@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://treasury.takk.ag/sitemap.xml
